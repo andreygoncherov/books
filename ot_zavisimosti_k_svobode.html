@@ -49,20 +49,32 @@
     .down-label { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
     .factors {
       display: grid;
-      grid-template-columns: repeat(6, minmax(120px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+      gap: 0 14px;
       width: 100%;
-      align-items: start;
+      align-items: stretch;
     }
+    .factor-item {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .factor-item .connector { height: 22px; flex: 0 0 22px; }
     .factor {
+      width: 100%;
       min-height: 64px;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 12px 10px;
       font-weight: 600;
       background: var(--pale);
+      overflow-wrap: anywhere;
     }
+    .factor-item:last-child { }
     .support {
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -102,8 +114,184 @@
     }
     @media (max-width: 760px) {
       body { padding: 30px 16px 48px; }
-      .factors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .support { grid-column: span 2; }
+      .factors { grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 0 10px; }
+      .factor-item .connector { height: 18px; flex-basis: 18px; }
+      .cloud { border-radius: 28px; padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>От зависимости к свободе</h1>
+    <p class="intro">Обратное планирование: от желаемого результата к настоящему</p>
+
+    <div class="map">
+      <div class="node goal">«Свобода»</div>
+      <div class="connector"></div>
+      <p class="down-label">Что связано со свободой и помогает к ней прийти</p>
+
+      <div class="factors">
+        <div class="factor-item">
+          <div class="connector"></div>
+          <div class="node factor">Садхана, сева</div>
+          <div class="connector"></div>
+        </div>
+        <div class="factor-item">
+          <div class="connector"></div>
+          <div class="node factor">Чистая жизнь</div>
+          <div class="connector"></div>
+        </div>
+        <div class="factor-item">
+          <div class="connector"></div>
+          <div class="support">
+            <div class="node support-root">«Опора»</div>
+            <div class="connector"></div>
+            <div class="node">«Выбор»</div>
+            <div class="connector"></div>
+            <div class="node">Подбор</div>
+            <div class="connector"></div>
+            <div class="node">«Выбор Ценности опоры»</div>
+          </div>
+          <div class="connector"></div>
+        </div>
+        <div class="factor-item">
+          <div class="connector"></div>
+          <div class="node factor">Сила ума</div>
+          <div class="connector"></div>
+        </div>
+        <div class="factor-item">
+          <div class="connector"></div>
+          <div class="node factor">Самоконтроль</div>
+          <div class="connector"></div>
+        </div>
+        <div class="factor-item">
+          <div class="connector"></div>
+          <div class="node factor">Цель есть</div>
+          <div class="connector"></div>
+        </div>
+        <div class="factor-item">
+          <div class="connector"></div>
+          <div class="node factor">Ясна ценность свободы</div>
+          <div class="connector"></div>
+        </div>
+      </div>tml>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>От зависимости к свободе — обратное планирование</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202820;
+      --muted: #687368;
+      --line: #aab8a9;
+      --green: #496b55;
+      --pale: #f1f5ef;
+      --warm: #faf7ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 42px 22px 64px;
+      color: var(--ink);
+      background: #fff;
+      font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { width: min(1120px, 100%); margin: 0 auto; }
+    h1 {
+      margin: 0 0 8px;
+      text-align: center;
+      font-size: clamp(27px, 5vw, 40px);
+      letter-spacing: -.03em;
+    }
+    .intro { margin: 0 0 34px; text-align: center; color: var(--muted); }
+    .map { display: flex; flex-direction: column; align-items: center; }
+    .node {
+      padding: 11px 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      text-align: center;
+    }
+    .goal {
+      padding: 16px 34px;
+      border: 2px solid var(--green);
+      background: var(--pale);
+      font-size: 26px;
+      font-weight: 750;
+    }
+    .connector { width: 1px; height: 28px; background: var(--line); }
+    .down-label { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+    .factors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+      gap: 0 14px;
+      width: 100%;
+      align-items: stretch;
+    }
+    .factor-item {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .factor-item .connector { height: 22px; flex: 0 0 22px; }
+    .factor {
+      width: 100%;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 10px;
+      font-weight: 600;
+      background: var(--pale);
+      overflow-wrap: anywhere;
+    }
+    .factor-item:last-child { }
+    .support {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      padding: 12px 8px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfcfa;
+    }
+    .support .node { width: 100%; padding: 8px 6px; font-size: 14px; }
+    .support .connector { height: 17px; }
+    .support .support-root { font-weight: 750; color: var(--green); }
+    .cloud {
+      width: min(850px, 100%);
+      padding: 22px 28px;
+      border: 2px dashed #b5a987;
+      border-radius: 48px;
+      background: var(--warm);
+      text-align: center;
+    }
+    .cloud-title { margin: 0 0 12px; color: #766b4d; font-size: 13px; text-transform: uppercase; letter-spacing: .07em; }
+    .cloud-items { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .cloud-items span {
+      padding: 9px 16px;
+      border: 1px solid #d8cfb7;
+      border-radius: 999px;
+      background: #fffdf8;
+    }
+    .question { margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+    .present {
+      padding: 15px 24px;
+      border: 2px solid #9a7770;
+      border-radius: 12px;
+      background: #faf2f0;
+      font-weight: 650;
+      text-align: center;
+    }
+    @media (max-width: 760px) {
+      body { padding: 30px 16px 48px; }
+      .factors { grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 0 10px; }
+      .factor-item .connector { height: 18px; flex-basis: 18px; }
       .cloud { border-radius: 28px; padding: 20px 16px; }
     }
   </style>
